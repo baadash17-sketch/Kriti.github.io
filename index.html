@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Kriti ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family: Arial, sans-serif;
+background: linear-gradient(to right,#ff9a9e,#fad0c4);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+text-align:center;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:25px;
+width:90%;
+max-width:400px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2{color:#ff4d6d;}
+
+button{
+padding:10px 20px;
+margin:10px;
+border:none;
+border-radius:20px;
+font-size:16px;
+cursor:pointer;
+}
+
+#yesBtn{
+background:#ff4d6d;
+color:white;
+}
+
+#noBtn{
+background:#eee;
+}
+
+img{
+width:100%;
+border-radius:15px;
+margin-top:15px;
+}
+
+.hidden{display:none;}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="page1">
+<h2>Will you be with me in every Valentine's Day, Kriti? ❤️</h2>
+<button id="yesBtn">Hanji 🙈</button>
+<button id="noBtn">Nahi 🥺</button>
+</div>
+
+<div class="card hidden" id="page2">
+<img src="pic1.jpg">
+<h2>I Knew It! ❤️</h2>
+<p>Aap mujhse pyaar karte ho! hehe 🙈</p>
+<button onclick="nextSlide()">For You 💌</button>
+</div>
+
+<div class="card hidden" id="slides">
+<img id="slideImage" src="">
+<p id="slideText"></p>
+<button onclick="nextSlide()">Next ➜</button>
+</div>
+
+<div class="card hidden" id="finalPage">
+<h2>Thank You For Being My Valentine ❤️✨</h2>
+</div>
+
+<script>
+const noBtn=document.getElementById("noBtn");
+const yesBtn=document.getElementById("yesBtn");
+
+noBtn.onmouseover=function(){
+const x=Math.random()*(window.innerWidth-100);
+const y=Math.random()*(window.innerHeight-100);
+noBtn.style.position="absolute";
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+}
+
+yesBtn.onclick=function(){
+document.getElementById("page1").classList.add("hidden");
+document.getElementById("page2").classList.remove("hidden");
+}
+
+let currentSlide=0;
+
+const images=["pic1.jpg","pic2.jpg","pic3.jpg"];
+const texts=[
+"Your smile makes my heart calm ❤️",
+"You look beautiful in every moment 🌸",
+"I feel lucky to call you mine 💕"
+];
+
+function nextSlide(){
+if(currentSlide===0){
+document.getElementById("page2").classList.add("hidden");
+document.getElementById("slides").classList.remove("hidden");
+}
+
+if(currentSlide<images.length){
+document.getElementById("slideImage").src=images[currentSlide];
+document.getElementById("slideText").innerText=texts[currentSlide];
+currentSlide++;
+}else{
+document.getElementById("slides").classList.add("hidden");
+document.getElementById("finalPage").classList.remove("hidden");
+}
+}
+</script>
+
+</body>
+</html>
